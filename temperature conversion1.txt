@@ -1,0 +1,38 @@
+#include<stdio.h>
+#include<ctype.h>
+#include <string.h>
+int main()
+{
+    printf("TEMPERATURE CONVERSION\n");
+    printf("Enter temperature:");
+    float temp;
+    scanf("%f",&temp);
+    printf("\n");
+    printf("Enter original unit of measurement(celsius,fahrenheit,kelvin):");
+    char unit[20];
+    scanf("%s",unit);
+    for(int i = 0; unit[i]; i++) 
+    {
+        unit[i] = tolower(unit[i]);
+    }
+    if(strcmp(unit,"celsius")==0)
+    {
+        printf("Temperature after conversion from Celsius to Fahrenheit: %f F\n",(temp*(9/5))+32);
+        printf("Temperature after conversion from Celsius to Kelvin: %f K\n",temp+273.15);
+    }
+    else if(strcmp(unit,"fahrenheit")==0)
+    {
+        printf("Temperature after conversion from Fahrenheit to Celsius: %f C\n",(32-temp)*5/9);
+        printf("Temperature after conversion from Fahrenheit to Kelvin: %f K\n",(32-temp)*5/9 +273.15);
+    }
+    else if(strcmp(unit,"kelvin")==0)
+    {
+        printf("Temperature after conversion from Kelvin to Celsius: %f C\n",temp-273.15);
+        printf("Temperature after conversion from Kelvin to Fahrenheit: %f F\n",(temp-273.15)*9/5 +32);
+    }
+    else
+    {
+        printf("Invalid unit entered\n");
+    }
+
+}
